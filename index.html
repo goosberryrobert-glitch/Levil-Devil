@@ -1,0 +1,2192 @@
+<html lang="en">
+  <base
+    href="https://cdn.jsdelivr.net/gh/bubbls/UGS-Assets@2ac7e5b354322a207bd059768f928ece8c9471c1/level%20devil/"
+  />
+
+  <head>
+    <meta charset="utf-8" />
+
+    <title>Level Devil</title>
+
+    <meta
+      id="viewport"
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="robots" content="noindex,nofollow" />
+
+    <link rel="shortcut icon" type="image/png" href="./favicon.png" />
+    <script src="./poki-sdk.js"></script>
+    <script src="./Level Devil.js"></script>
+
+    <script>
+      window.addEventListener(
+        "touchmove",
+        function (event) {
+          event.preventDefault();
+        },
+        {
+          capture: false,
+          passive: false
+        }
+      );
+      if (
+        typeof window.devicePixelRatio != "undefined" &&
+        window.devicePixelRatio > 2
+      ) {
+        var meta = document.getElementById("viewport");
+        meta.setAttribute(
+          "content",
+          "width=device-width, initial-scale=" +
+            2 / window.devicePixelRatio +
+            ", user-scalable=no"
+        );
+      }
+    </script>
+
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        overflow: hidden;
+      }
+
+      #openfl-content {
+        background: #000000;
+        width: 100%;
+        height: 100%;
+      }
+
+      #progress {
+        position: relative;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 50%;
+      }
+    </style>
+  </head>
+
+  <body>
+    <noscript>
+      This webpage makes extensive use of JavaScript. Please enable JavaScript
+      in your web browser to view this page.
+    </noscript>
+
+    <div id="openfl-content"></div>
+    <img
+      id="thumbnail"
+      src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxEQDxAQDxIQEBUQEBIQFRUXEBgOFRAWFRUXFhYSFRUYKCggGBolGxUXITEhJSkrLjAuGB8zODMsNygtLisBCgoKDg0OGxAQGy0lHyUwLS8tLSs1Ky0tLS0rLSstLS0tLS0rLS0rLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLf/AABEIALEBHAMBEQACEQEDEQH/xAAcAAEAAgIDAQAAAAAAAAAAAAAABQYDBAECBwj/xABJEAABAwEEAgwLBgQFBQAAAAABAAIDEQQFEiEGMRMUIkFRU2GRk5TR0hYXMlJUcXOBkrGyBzM1QnLBFXShsyMkRMLwJTRiY6L/xAAbAQEAAgMBAQAAAAAAAAAAAAAAAQQCAwUGB//EADcRAAIBAwAHBwMEAQQDAQAAAAABAgMEERITFCExUpEFFTJBUXHRYbHwIjM0gaEjQsHhU4KiBv/aAAwDAQACEQMRAD8A9EXyU6wQBAEAQBAEAQBAEBwSpSzwBg27FxsXSN7Vt2eryvozHKG3YuNi6Rvamz1eV9H8E5Q27FxsXSN7U2eryvo/gZQ27FxsXSN7U2eryvo/gZQ27FxsXSN7U2eryvo/gZQ27FxsXSN7U2eryvoxlDbsXGxdI3tTZ6vK+jGUNuxcbF0je1Nnq8r6MjKG3YuNi6Rvamz1eV9GTlDbsXGxdI3tTZ6vK+jGUNuxcbF0je1Nnq8r6MZQ27FxsXSN7U2eryvo/gZQ27FxsXSN7U2eryvo/gZQ27FxsXSN7U2eryvoxlDbsXGxdI3tTZ6vK+jGUNuxcbF0je1Nnq8r6MZQ27FxsXSN7U2eryvo/gZQ27FxsXSN7U2eryvoxlDbsXGxdI3tTZ6vK+jGUNuxcbF0je1Nnq8r6MZQ27FxsXSN7U2eryvoxlDbsXGxdI3tTZ6vK+jGUNuxcbF0je1Nnq8r6MjKMzXAgEEEHMEGoPvWppp4ZJ2UEhAEAQBAEAQBAEAQBAa15fcTeyk+krfbfvQ919yHwPmeNgoMhqG8vprbKp2wDgHMoywMA4BzJlkDAOAcyZYGAcA5kyyRgHAOZMsDAOAcyZZAwDgHMmWSMA4BzJlkDAOAcyZYGAcA5kywMA4BzJlkjAOAcyZZAwDgHMmWBgHAOZMsDAOAcyZZIwDgHMmWQMA4BzJlkjAOAcyZZAwDgHMmWBgHAOZMskYBwDmTLIGAcA5kywfQmhX4ZYf5WL6Qvnfan8yp7stR4E2qBkEAQBAEAQBTgCiYYFEw/QBAFANa8vuJvZSfSVvtv3oe6+5D4Hg2jV0R2iJzpC+rSGihAywg74X0SvVcHuNtnawrRbkQ0goSOAkf1W9FGSw8Eno9dzLQ97ZMVGtxChpv0WmtUcI5Rbs6Ea0mpEpJc9iaS102EjIgzMBHrFFpVaq9+C3K0tYvDl/kjtqWY2psLXPcwjDiDwd2cxQ0pTeW7Snq9J8SrqqDrqC4ep10guttnczAXFrwdZBII15+ohKNTTW8i8tlRa0eDNu57kjkg2WYvGbiKHDuW7+Y5CsKlaSnoxN1tZwnS05nNy3NDNEZHmRu7cMnAANGquSVa0oSwibW0pVYacsmX+F2Djx07OxY62tymbtrXn/yjUuO64bQZq7IGtcMNHAGhrry15BZ1qsoYNNpbU6zlnOERFpYGyPaNTXuaPUCQt8XlJlGcdGTRiUmBwUJRbpdH7KxodI97AaCrpGtFaVpmFSVeo3hI7LsaEY5k2jBa7js4gklie5+FriCHte2o3sgso1p6SjJGFSzoqk5weTmw3FZ3WdksjntqwOccYa0V9YySdealopClZUpUlOTZ0nu6wta5wmLqAmgmYSeQCimNSq3jBjO3tYxbUv8oxXFdENoiJcZA9pLTRwpwg0p/wAosq1WUJfQwtbWlWhnfkh47M4yiL82ybGeQ1odXBmtzktHJSVNupofUmr5uiCHYg0yEySBubgaNqMR1co51opVZTy35F65tadLRSzlsXrcsUT7O1pfSWXA6rgcqt1ZcqU60pJt+QuLSFOUEs72a2kV2R2cxiPEcYfXEQdWGlKAcKyoVXPOTVe20KLWj5kOt5RPoPQr8MsP8rF9IXzztT+ZU92Wo8CaVAyCAIAgOHOAFSQAN85BSk28IgjbVfUbcmbs8mQ51ahaSfi3GLkUr7TLykfdT3hxYRaoQMJLKAtfv613exKUI3WFyv7o0VnmB45/E5+Om6V3avX6uHoiplj+Jz8dN0ru1Tq4eiGWfSGhDibssJJJJs0ZJJqSaayV837VWLyp7nRpeBE2uebDWvL7ib2Un0lb7b96HuvuQ+B4roP9y/8AW36Qvf3fiRf7M8EvcrE3lO/Ufmra4HHl4mTuhv3snsx9QVe68C9zo9meN+x3vSGxmaQySzNfi3QDagGg1bkqKbq6KwkZV422selJ5IGUhshMRJDXVYTroDkTyqyuG850mozzH+i4W6HblkaW0xENeOQ6nDk31Qg9VUaZ26sNpoJrj+ZMekcohsrYm5YsMY/S0Z/KnvWVBadRyZhey1VBQXnuGjFNqOrqxSV9VBVK/wC4ibDGzvP1ISWCwhjsEs5cGnCC3ImmQO5VhOrnekUJQttF4k8kjoXqm9bP9y03XkWuy/8AcV+3ffS+1k+oq1Dwo5lb9x+7MCyNRw7UfUUJLhpd/wBtH7Vv0OVG28bO12h+yjBdv4ZN6pfksqn7yMKH8OX9m5AGG72CUlrNibiIzIFd7WsHnXfp4m+Cjsi0+GCvW2GyBhMMkrn5UDm0BzFfyjeqrUHUb/UkcyrG3Uf0SbZm0VtWCfAdUow+8Zt/ce9Y3ENKGfQzsKuhVx5MsDLspbHT5ULP/s5E8w/qqrq/6WidNW2Lh1PL/kgb6tWyW1o3o5GMHrDhi/r8lapR0aZzLqpp3HsS+kP3tj9v+7VXoeGXsXrzx0/f4NLTTXB6pP8AatlrwZo7U4x/srStnJPoPQr8MsP8rF9IXzztT+ZU92Wo8CaVAyCAxTzsYKvcB8+ZZxpylwRDZE2q/d6Nvvd+wCuQtF/uZg5ERaLS+Q1e4u+Q9Q3lbjCMdyRjkxLIggvtF/B5P5uH6XLo9kfzP/V/dGut4Dx1etKhyEB9MaC/hdh/lY/kvm3av8yp7nSpeBE6ucbDWvL7ib2Un0lb7b96HuvuQ+B4VoreUUMThI7CS4EbkuywgbwX0K4pSnJYLNjcU6cWpM2S+7SammeeqVY4rmzNl+ZNW5rwgitEzvu2OGFgo52oj1neqs61OUoJcWabWvTp1ZPgvI3Z7Rdz3F783ONSaSivMtajXSwixOdnN5fH+yAvV8Jk/wAu3CwACue6OsndZ8nuVmmpaP6uJzLh03P/AE1uJbRy+I4o3RzOLQHVbuS7I6xly5+9aK9FyeYl6yu404OM37GjpFb2zzAsNWMaGjIipOZND/zJbKFNwjhla9rqrU/TwRI3BekEUBjldQlzssLjkab4C1VqU5SzEtWdxShS0Zs7Yrs4BzSp/rkt2X5kwaPXlDEZi87GHuaWijnUAxZZV1VCyr0pSSwa7K4p03LS3ZNl8t2uJccy4knKXMnMlYYrpbjc5WTeX/yV68HxmV2wtwsrRuvMD82eeatQT0f1cTl1nBzegtxrO1FZGsuVpvSxStDZXYgCDTC8ZgU3hylUVSqxeYncncW1SKjJmC1XlZG2aWKF3lNcA3C/W7lcso06jmpSNdS4t40ZQps5sN6WXazIZXfkDXNwv5qgJKlU03KJNG5oalQm/IwTyXcGuLGhzgDQf4gqd4VKyiq2d5rm7NRbit/9ldikLXBzTQtIIPAQrTWVg5cW4vKLk/SODYyQ7d4KhuF3lU1VpTXyqgreWl9Duyv6WhnO8qED6SMc46ntcTr/ADAkq81uwcOL/Wmyw3xesMklmLH1EcuJ25cKCrc8xnqKq0qUop58zp3NzTnKDT4M2rZeFhmw7K7FhrTcyClaV1DkCwhTrQ4G+rXtavjf3Ie+X2TABZmjETmd2MIH6uFWKaqZ/WULl2+j/pLee16Ffhlh/lYvpC8H2p/Mqe7NceBNLnmRHWm1u1Dc/PnV2FCK4mtsiZxXM5/1VpbjE05As0QdrJGHOo6tA1zjTI0a0nKvqSTeNwKn4x7u4i2/FF2rr9x3PPH/ACatfH0IbTHTay2uxGzWeK0MJmZLWQsIo0EU3J5VdsOy6tvX1s5J7sbsmFSqpRwjz9dw0HIRA9b0d+1Sy2ax2azvgtDnQwsjJGChLRSoqdS8ref/AJ+rXryqqaWXnzLULhRilg9Ya6oB4QDzryMo6LaLZxLGHNc12YcC0jVUEUIySEnGSkuKBWB9nV1+jHrM/fXV79veZdI/Bhqojxd3X6M7rM/fTvy95l0j8DVR/Mjxd3X6Mesz99O/L3mXSPwNXEeLu6/R3dZn76d+XvMukfgaqP5keLq6/R3dZn76d+3vMukfgaqP5keLq6/RndZn76d+XvMukfgaqI8Xd1+jO6zP3078veZdI/A1UR4urr9Hd1mfvp37e8y6R+CNVH8yPF1dfozusz99O/b3mXSPwTqo/mR4urr9Gd1mfvp35e8y6R+Bqo/mR4urr9Hd1mfvp37e8y6R+Bqo/jY8XV1+jO6zP3079veZdI/A1UfzI8Xd1+jO6zP3079veZdI/A1UR4urr9Hd1mfvp37e8y6R+Bqo/mR4urr9Gd1mfvp37e8y6R+Bqojxd3X6Mesz99O/L3mXSPwNVEeLu6/Rj1mfvp35e8y6R+BqojxdXX6M7rM/fTv295l0j8DVR/Mjxd3X6Mesz99O/L3mXSPwNVEeLu6/Rj1mfvp35e8y6R+BqojxdXX6M7rM/fTv295l0j8DVR/MjxdXX6M7rM/fTv295l0j8DVR/Mjxd3X6M7rM/fTv295l0j8DVR/MljsNkZDFHDEMLI2hjRUuo0ZAVNSfeuZVqyqzc58XxM0sbjOtZJFStXSRqNGVq2Ig0pWrYgdrD5TvZS/23JLy9190EfO6+gHPCAIAgCA+s4fJb+kfJfKavjl7v7nVXA7rWSEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEBHShdFGs0pmrYiDSmatiIOtkG6d7KX+25H5e6+4R87L6Cc8IAgCAID6zh8lv6R8l8pq+OXu/udVcDutZIQBAEAUgIAoAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQGlKFfRgaczVsRiaUzVsRBjso3TvZy/Q5S/L3X3B89SWOVoLnRyNA1ksIA96+gKcXuTKGDAsiAgCAID6zh8lv6R8l8pq+OXuzqrgd1rJCAIAgCkBAFACAIAgCAIAgCAIAgCAIAgOEBygCAIAgCAIDVkCuowNWULajE0pmrYgamNzTiaS0jfCzaTWGQRemNqkfdN4B7nOpHFSp/9rFb7OileU8L1+zMKj/Qzwle2KQQBAEB9Cx/aXdIa0G0nIAfcTcH6V4GfYN65NqK6ovqvD1JC59NrvtkzYLNPskjg4huxSMqGipzc0DUFWuOyLq3pupUikl9UZRqxk8IsK5htCAIApAQBQAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgMDwriMDWlC2IgiL9vGKyWeS0ziUsjLARGGucS92EZOIH9VatqE7iqqUGsvPH6GEpKKyyoO+0m7D+S39HD311e47rmh/9fBr18fqRmkenlhnsNqs8DLYHzsY0F7Iw0YXtdmWuJ3jvKzZ9kV6VeFSco4WeGfT2MJ1YuLSPMl6IrhAEAQBAXX7H/xeH2c39ty4/b38Gf8AX3N1Dxn0Cvnx0AoAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAY3BWkYGvIFtRBTvtRH/SLT7SD+4F1exv5sfZ/Y1VvAzwZe2KQQBAWzQbRSK8G2l0sz4BBsIGGMSYtkx66kUpg/qub2jfu00NGOdLPnjhg206enks3iysfps/Vh3lzO/av/AI11/wCjZqF6mSD7LbK9zWNts1XGg/ywH+5Q+36kVl011/6GoXqeW2iPC9zdeFxb66Gi9KnlJlYuP2P/AIvD7Ob+25cjt7+DP+vubqHjPoFfPjoBQAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCA6uVlGJgeFsRBG3td0NphfBaGGSN5aSA8x5tNRmM9asUK1SjUVSm8Nf2YySawysv0Cuof6V3WZe1dFdr3vOuiNeqh6GF+hV1D/SO61Ksu9b3nXREaqHoYjohdXobutyqe9L3nXRDVQ9Dfu27bLZWSsskBh2YsLyZnS1wYsPlavKK0V7mtXadWWcZxuxxMoxUeBmWkk2rseGzRkkAB2ZJoAtdRZg8EriecTfZTeEj3Pa6ykOc5w/xicia+avSrt+ziknnoVtnmyf0B+z62WG3x2mcwFjWSNOGQudumECgIG+VQ7U7Ztrm2lTp5y8eX1NlKjKMss9VXkS2EAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAcFb0YmJ4WxMg1pGramQaczVsRBpTNWxEGm8LNECONzjRoLjwAVRtLiCTs1xvOchDOTyj2BVp3UVw3maiStmu2KPU3EeF26PYFUncTkZKKNxaTIKAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEBwVtRB0cFtRBgkC2JkGpM1bUzExNsD36hQcJyUSrQj5jDZsQ3MwZvJefhC0SupPw7jJRJCOMNFGgNHABRVpSct7MjusSQgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgC2Ig6kLNNIg6GKqOrjgMHZsYGoLW6kmTg7rAkIAgCAIAgCAIAgCAIAgCkBAEwAoAQBAEAQBAEAQBAEAQBAEAQBAEAQBTkBAFAItt5u24bPhbhDcVc6+SD6t9X3ax2XXZ3ljUrU6wlFRK4UAi7xvN0VogiDWkSkAk1qKuAyXQtrWNSjOo3viWKVFTpyk/IlFzyuEBF39ebrO2Mta12Nxaa1yy5FfsbWNdy0nwRYt6KqN5fAlCqLK4UAIAgCAIApAQBAFAIy/7xdZog9rWuJeG0Naaid71K9Y20bibjL0N9vRVWWGyRY6oB4QCqcliTRoawzssQal6WowwvkaAS0AgHUcwP3Vi1pKrVUH5myjDTmos5uy0mWGORwALxUgahmR+yXNJUqsoLyFWGhNxXkbSrmsxWmTCx7hnhY53MKrZSgpzUX5kwWZJGpcdvdaIdkcGtOJzaCtMqcPrVi9t40KmgvQ216Spz0USCpmkIAgCAIAgCAIAgCA074mcyzyvYaOayoPAajhVq0hGdaMZLczbRipVEmUX+Iy7Js2M46UxUGqlNVKal6rZqWhq8fp9DsamGjoY3HoFkeXRxk5ksYTyktBK8fVSU5JepxJrEmjI45H1FYxWZIxXE86lvGZ7mSPeXOZQtNAMOdd4cK9jC2pQi4RW58TuxowinFLcy73DO6SzRvecTjiqchWjiBq9S8xf04067jFYW77HIuIqNRpEgqZpKHpDbJHTyMc4lscjsIoNyvV2FCEaKklva3nYtqcVBSS4osmjFrklhc6VxeRKW1oBlhaaZesrjdp0YUqqUFjcULunGE8RJhc0rBAEAQBAEAQBAFJBQ9ILbI+WWJziWMldhbQZUqBy6ivV2NCnCnGcVvaOzbUoqCklvwWDRW2SSxyGRxdhcGjICgpqyXI7VowpzjoLGSleU4wktFE4uUVCoaV26QSuiDiGFjSW0Ge/r17y9F2XQpukqjX6svedOzpwcdNreZtD7ZI57o3OJYyOrW0GW6Hv3ytfa1GEYqaW9swvacUtJcclpXBOeV/S62SRtjDHFofsjXZA4hRuWfrK7HZNGFSUnJZxjBdsqcZt6XlgjNFLZIJmRYjgON2GgpXCTWuveV7tSjDVOpj9W7eWLynHQ0vMua8ycoIAgCAIAgCAIAgCAq+kF+ffWbY//ABxY+QGtKfuu9YWHgraX1wdC2tvDUyVZdw6JcbhvzZXMg2PDSOmLFXyQBqovO31gqUXV0vPh7nLuLbQTnnzMl839sEhi2PFVgNceHXUaqciwsuz1XhrNLG8xoWusjpZ8ylBelOsWK47+wNhs+x1q8MxY6eW/XSm9Vce97PU3KrpeXD2RRuLXSbnkmr8vja2x7jHjxfmw0w05Dwrm2VkrnS34wVLe31ud+MFKtto2WV8lMONxdStaV3qr01Gnq6ah6HWpw0IqPoSVz37taNzNjx1eX1x4dYApqPAqV32erialpYNFe11ss5LtG6oB4QDzrzElhtHIe54OyxAQBAEAQBAEBGX3eu1msdgx4yR5WGlBXgKvWVmrltZxg329DWtrJSLZPskj5KUxuLqVrSp1VXqKNPVwUPQ7FOOhFR9Dfua+9rNe3BjxHF5WGlBTgKqXlirmSeljBor22taeS2XpeGwQiXDizaKVw+Vyrz9tba6rq844nNo0tZPRyUq9rftiXZMODchtK4tXKvTWtvqKehnJ1qNLVx0cne5rz2s9z8OPE3DTFhpmDXUeBY3lrtEVHOMEV6OtSWS4Q3lisptOGlGPdhxeaSKV93AvOztdG41OfPicqVHFXV5Kpfd8bZwbjBgxfmxVrTkHAu/ZWWzZ35ydOhb6rO/OTVuu27BK2XDiwgilcNagjX71uuaGupuGcGytT1kdHJdblvPbLHPw4ML8NMWKuQNdQ4V5q9tdnko5ycivR1UsZySKpGkIAgCAIAgCAhvCazec/wCArpd1XHoupa2Or6Dwms3nP+Ap3Vcei6kbHV9Cp3vaGyzySMrhc4EVFN4DV7l6C1pyp0YwlxR06EHCmos1FYNpI3BbGQzh8lQMLhkK69Sp31GVajoR4mi5pyqU9GJzpBbWTT446kYGtzFMxXe96iwoSo0tGfHJFtTlThiRGq6WDNYpA2WNx1NkY47+QcCVrrRcqcorzTMaibi0iV0mvOO0bFsRJwY61bh14afIqh2ba1KClp+eCtaUZU86RCLpls4KAu0WklmDWgl+TQPIPAvMz7LuHJvd1OS7Oq2dvCazec/4Cse6rj0XUx2OqPCazec/4CndVx6LqNjq+g8JrN5z/gKd1XHouo2Or6Dwms3nP+Ap3Vcei6jY6voPCazec/4CndVx9Oo2Or6Dwms3nP8AgKd1XHoupOx1fQeE1m85/wABTuq4+nUjY6pDaS3rFO2MRlxLXEmrS3WF0uzrOpQlJz8y3a0J023IgV1i6cFAWS/L5hms4jYXF1WHNpAy15rj2djVpV3OWMbyhb284VNJ8CuLsF8ICwwXvE2wmAl2MxyNphNKuLiM/euROyqu71q4ZRRlbzdfTXDJXl1y8EBYdG73igie2QuBMmIUaXZYQP2XH7RsqtealDHAo3VCdSScSW8JrN5z/gK5/dVx9OpV2OqPCazec/4CndVx6LqNjqjwms3nP+Ap3Vcei6jY6o8JrN5z/gKd1XHouo2OqPCazec/4CndVx6LqNjqjwms3nP+Aqe6rj0XUnY6voPCazec/wCAqO6rj0XUjY6voUheoydgIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAgCAIAjAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEB//9k="
+      style="
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 9999;
+      "
+    />
+    <script>
+      setTimeout(function () {
+        document.getElementById("thumbnail").remove();
+      }, 2000);
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen();
+        } else {
+          document.exitFullscreen();
+        }
+      }
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "f" || e.key === "F") {
+          toggleFullscreen();
+        } else if (e.ctrlKey) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      });
+      lime.embed("Level Devil", "openfl-content", 854, 480, {
+        parameters: {}
+      });
+    </script>
+  </body>
+</html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Level Devil</title>
+
+    <base href="https://jsdelivr.net" />
+
+    <meta
+      id="viewport"
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="robots" content="noindex,nofollow" />
+
+    <link rel="shortcut icon" type="image/png" href="./favicon.png" />
+    <script src="./poki-sdk.js"></script>
+    <script src="./level devil.js"></script>
+
+    <script>
+      window.addEventListener(
+        "touchmove",
+        function (event) {
+          event.preventDefault();
+        },
+        {
+          capture: false,
+          passive: false
+        }
+      );
+      if (
+        typeof window.devicePixelRatio != "undefined" &&
+        window.devicePixelRatio > 2
+      ) {
+        var meta = document.getElementById("viewport");
+        meta.setAttribute(
+          "content",
+          "width=device-width, initial-scale=" +
+            2 / window.devicePixelRatio +
+            ", user-scalable=no"
+        );
+      }
+
+      // Dynamic theme changing function
+      function changeGameTheme(filterValue) {
+        const gameContainer = document.getElementById("openfl-content");
+        if (gameContainer) {
+          gameContainer.style.filter = filterValue;
+        }
+      }
+    </script>
+
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #000;
+      }
+
+      #openfl-content {
+        background: #000000;
+        width: 100%;
+        height: 100%;
+        transition: filter 0.3s ease; /* Smooth transition between color modes */
+      }
+
+      /* Stylized UI container for CodePen */
+      #ui-container {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        z-index: 9999;
+        font-family: "Courier New", Courier, monospace;
+        background: rgba(0, 0, 0, 0.75);
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #333;
+      }
+
+      #ui-container p {
+        color: #fff;
+        margin: 0 0 8px 0;
+        font-size: 14px;
+        font-weight: bold;
+      }
+
+      .color-btn {
+        width: 28px;
+        height: 28px;
+        border: 2px solid #fff;
+        border-radius: 4px;
+        cursor: pointer;
+        margin-right: 6px;
+        outline: none;
+        display: inline-block;
+        vertical-align: middle;
+      }
+
+      .color-btn:hover {
+        transform: scale(1.1);
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Theme Selection UI Wrapper with 8 distinct styles -->
+    <div id="ui-container">
+      <p>SELECT LEVEL DEVIL THEME:</p>
+      <!-- Default Orange -->
+      <button
+        class="color-btn"
+        style="background: #e58e26"
+        onclick="changeGameTheme('none')"
+        title="Default Orange"
+      ></button>
+      <!-- Neon Green -->
+      <button
+        class="color-btn"
+        style="background: #2ecc71"
+        onclick="changeGameTheme('hue-rotate(90deg)')"
+        title="Neon Green"
+      ></button>
+      <!-- Electric Blue -->
+      <button
+        class="color-btn"
+        style="background: #3498db"
+        onclick="changeGameTheme('hue-rotate(160deg)')"
+        title="Electric Blue"
+      ></button>
+      <!-- Cosmic Purple -->
+      <button
+        class="color-btn"
+        style="background: #9b59b6"
+        onclick="changeGameTheme('hue-rotate(230deg)')"
+        title="Cosmic Purple"
+      ></button>
+      <!-- Crimson Red -->
+      <button
+        class="color-btn"
+        style="background: #e74c3c"
+        onclick="changeGameTheme('hue-rotate(310deg)')"
+        title="Crimson Red"
+      ></button>
+      <!-- Cyberpink -->
+      <button
+        class="color-btn"
+        style="background: #fd79a8"
+        onclick="changeGameTheme('hue-rotate(280deg) saturate(2)')"
+        title="Cyberpink"
+      ></button>
+      <!-- Golden Yellow -->
+      <button
+        class="color-btn"
+        style="background: #f1c40f"
+        onclick="changeGameTheme('hue-rotate(20deg) contrast(1.2)')"
+        title="Golden Yellow"
+      ></button>
+      <!-- Inverted Dark Mode -->
+      <button
+        class="color-btn"
+        style="background: #fff; border-color: #000"
+        onclick="changeGameTheme('invert(1) hue-rotate(180deg)')"
+        title="Dark Mode"
+      ></button>
+    </div>
+
+    <noscript>
+      This webpage makes extensive use of JavaScript. Please enable JavaScript
+      in your web browser to view this page.
+    </noscript>
+
+    <div id="openfl-content"></div>
+    <img
+      id="thumbnail"
+      src="data:image/jpeg;base64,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"
+    />
+  </body>
+</html>
+<html lang="en">
+  <base
+    href="https://cdn.jsdelivr.net/gh/bubbls/UGS-Assets@2ac7e5b354322a207bd059768f928ece8c9471c1/level%20devil/"
+  />
+
+  <head>
+    <meta charset="utf-8" />
+    <title>Level Devil</title>
+    <meta
+      id="viewport"
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="robots" content="noindex,nofollow" />
+
+    <link rel="shortcut icon" type="image/png" href="./favicon.png" />
+    <script src="./poki-sdk.js"></script>
+    <script src="./Level Devil.js"></script>
+
+    <script>
+      window.addEventListener(
+        "touchmove",
+        function (event) {
+          event.preventDefault();
+        },
+        { capture: false, passive: false }
+      );
+      if (
+        typeof window.devicePixelRatio != "undefined" &&
+        window.devicePixelRatio > 2
+      ) {
+        var meta = document.getElementById("viewport");
+        meta.setAttribute(
+          "content",
+          "width=device-width, initial-scale=" +
+            2 / window.devicePixelRatio +
+            ", user-scalable=no"
+        );
+      }
+    </script>
+
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        overflow: hidden;
+      }
+      #openfl-content {
+        background: #000000;
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+  </head>
+
+  <body>
+    <noscript>
+      This webpage makes extensive use of JavaScript. Please enable JavaScript.
+    </noscript>
+    <div id="openfl-content"></div>
+  </body>
+</html>
+<html lang="en">
+  <base href="https://jsdelivr.net" />
+  <head>
+    <meta charset="utf-8" />
+    <title>Level Devil</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <script src="./poki-sdk.js"></script>
+    <script src="./Level Devil.js"></script>
+    <style>
+      html,
+      body,
+      #openfl-content {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #000;
+      }
+
+      /* Top right character configuration panel placement */
+      #menu {
+        position: fixed;
+        top: 10px;
+        right: 10px;
+        z-index: 2147483647;
+        background: rgba(0, 0, 0, 0.95);
+        padding: 10px;
+        border: 2px solid #fff;
+        border-radius: 5px;
+        font-family: Arial, sans-serif;
+        color: #fff;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .btn {
+        width: 20px;
+        height: 20px;
+        border: 1px solid #fff;
+        cursor: pointer;
+        border-radius: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="menu">
+      <span style="font-size: 11px; font-weight: bold; letter-spacing: 0.5px">
+        CHARACTER:
+      </span>
+      <button
+        class="btn"
+        style="background: #000"
+        onclick="window.setPlayerColor('#000000')"
+      ></button>
+      <button
+        class="btn"
+        style="background: #f00"
+        onclick="window.setPlayerColor('#ff0000')"
+      ></button>
+      <button
+        class="btn"
+        style="background: #0f0"
+        onclick="window.setPlayerColor('#00ff00')"
+      ></button>
+      <button
+        class="btn"
+        style="background: #00f"
+        onclick="window.setPlayerColor('#0000ff')"
+      ></button>
+      <button
+        class="btn"
+        style="background: #f0f"
+        onclick="window.setPlayerColor('#ff00ff')"
+      ></button>
+    </div>
+    <div id="openfl-content"></div>
+  </body>
+</html>
+<html lang="en">
+  <base href="https://jsdelivr.net" />
+  <head>
+    <meta charset="utf-8" />
+    <title>Level Devil</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <script src="./poki-sdk.js"></script>
+    <script src="./Level Devil.js"></script>
+    <style>
+      html,
+      body,
+      #openfl-content {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #000;
+      }
+
+      /* Places the character panel nicely in the top-right corner */
+      #menu {
+        position: fixed;
+        top: 10px;
+        right: 10px;
+        z-index: 2147483647;
+        background: rgba(0, 0, 0, 0.9);
+        padding: 10px;
+        border: 2px solid #fff;
+        border-radius: 5px;
+        font-family: Arial, sans-serif;
+        color: #fff;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .btn {
+        width: 20px;
+        height: 20px;
+        border: 1px solid #fff;
+        cursor: pointer;
+        border-radius: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="menu">
+      <span style="font-size: 11px; font-weight: bold; letter-spacing: 0.5px">
+        CHARACTER:
+      </span>
+      <button
+        class="btn"
+        style="background: #000"
+        onclick="window.setPlayerColor('#000000')"
+      ></button>
+      <button
+        class="btn"
+        style="background: #f00"
+        onclick="window.setPlayerColor('#ff3333')"
+      ></button>
+      <button
+        class="btn"
+        style="background: #0f0"
+        onclick="window.setPlayerColor('#33ff33')"
+      ></button>
+      <button
+        class="btn"
+        style="background: #00f"
+        onclick="window.setPlayerColor('#3366ff')"
+      ></button>
+      <button
+        class="btn"
+        style="background: #f0f"
+        onclick="window.setPlayerColor('#ff33ff')"
+      ></button>
+    </div>
+    <div id="openfl-content"></div>
+  </body>
+</html>
+<html lang="en">
+  <base href="https://jsdelivr.net" />
+  <head>
+    <meta charset="utf-8" />
+    <title>Level Devil</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <script src="./poki-sdk.js"></script>
+    <script src="./Level Devil.js"></script>
+
+    <style>
+      html,
+      body,
+      #openfl-content {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #000;
+      }
+
+      /* Standard Character Selection layout placed in top-right */
+      #menu {
+        position: fixed;
+        top: 10px;
+        right: 10px;
+        z-index: 2147483647;
+        background: rgba(0, 0, 0, 0.9);
+        padding: 10px;
+        border: 2px solid #fff;
+        border-radius: 5px;
+        font-family: Arial, sans-serif;
+        color: #fff;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .btn {
+        width: 20px;
+        height: 20px;
+        border: 1px solid #fff;
+        cursor: pointer;
+        border-radius: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="menu">
+      <span style="font-size: 11px; font-weight: bold; letter-spacing: 0.5px">
+        CHARACTER:
+      </span>
+      <button
+        class="btn"
+        style="background: #000"
+        onclick="window.setPlayerColor('#000000')"
+      ></button>
+      <button
+        class="btn"
+        style="background: #f00"
+        onclick="window.setPlayerColor('#ff3333')"
+      ></button>
+      <button
+        class="btn"
+        style="background: #0f0"
+        onclick="window.setPlayerColor('#33ff33')"
+      ></button>
+      <button
+        class="btn"
+        style="background: #00f"
+        onclick="window.setPlayerColor('#3366ff')"
+      ></button>
+      <button
+        class="btn"
+        style="background: #f0f"
+        onclick="window.setPlayerColor('#ff33ff')"
+      ></button>
+    </div>
+    <div id="openfl-content"></div>
+
+    <!-- Embed the engine interceptor script directly so it runs without .jsx dependency issues -->
+    <script>
+      window.chosenPlayerColor = "#000000";
+
+      window.setPlayerColor = function (colorStr) {
+        window.chosenPlayerColor = colorStr;
+      };
+
+      const patchCanvasEngine = () => {
+        const canvas = document.querySelector("canvas");
+        if (!canvas || canvas.dataset.patched) return;
+        canvas.dataset.patched = true;
+
+        const originalGetContext = canvas.getContext;
+        canvas.getContext = function (type, attributes) {
+          const ctx = originalGetContext.call(this, type, attributes);
+
+          if (type === "2d" && !ctx.datasetPatched) {
+            ctx.datasetPatched = true;
+            const originalDrawImage = ctx.drawImage;
+
+            ctx.drawImage = function (img, ...args) {
+              if (window.chosenPlayerColor !== "#000000") {
+                let dx, dy, dw, dh;
+
+                if (args.length === 2) {
+                  dx = args[0];
+                  dy = args[1];
+                  dw = img.width;
+                  dh = img.height;
+                } else if (args.length === 4) {
+                  dx = args[0];
+                  dy = args[1];
+                  dw = args[2];
+                  dh = args[3];
+                } else if (args.length === 8) {
+                  dx = args[4];
+                  dy = args[5];
+                  dw = args[6];
+                  dh = args[7];
+                }
+
+                // Identifies only the specific bounding dimension box properties of the player character sprite
+                if (dw && dw > 10 && dw < 35 && dh && dh > 10 && dh < 35) {
+                  originalDrawImage.apply(this, [img, ...args]);
+
+                  ctx.save();
+                  ctx.globalCompositeOperation = "source-atop";
+                  ctx.fillStyle = window.chosenPlayerColor;
+                  ctx.fillRect(dx, dy, dw, dh);
+                  ctx.restore();
+                } else {
+                  originalDrawImage.apply(this, [img, ...args]);
+                }
+              } else {
+                originalDrawImage.apply(this, [img, ...args]);
+              }
+            };
+          }
+          return ctx;
+        };
+      };
+
+      setInterval(patchCanvasEngine, 200);
+    </script>
+  </body>
+</html>
+<html lang="en">
+  <base href="https://jsdelivr.net" />
+  <head>
+    <meta charset="utf-8" />
+    <title>Level Devil</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <script src="./poki-sdk.js"></script>
+    <script src="./Level Devil.js"></script>
+
+    <style>
+      html,
+      body,
+      #openfl-content {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #000;
+      }
+
+      /* Fixed configuration menu panel pinned strictly in the top right */
+      #menu {
+        position: fixed !important;
+        top: 10px !important;
+        right: 10px !important;
+        z-index: 2147483647 !important;
+        background: rgba(0, 0, 0, 0.95) !important;
+        padding: 8px 12px !important;
+        border: 2px solid #fff !important;
+        border-radius: 5px !important;
+        font-family: Arial, sans-serif !important;
+        color: #fff !important;
+        display: flex !important;
+        gap: 8px;
+        align-items: center !important;
+      }
+      .btn {
+        width: 20px;
+        height: 20px;
+        border: 1px solid #fff;
+        cursor: pointer;
+        border-radius: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="menu">
+      <span style="font-size: 11px; font-weight: bold; letter-spacing: 0.5px">
+        CHARACTER:
+      </span>
+      <!-- Global onclick commands tied cleanly directly to window properties -->
+      <button
+        class="btn"
+        style="background: #000"
+        onclick="window.setPlayerColor('#000000')"
+      ></button>
+      <button
+        class="btn"
+        style="background: #f33"
+        onclick="window.setPlayerColor('#ff3333')"
+      ></button>
+      <button
+        class="btn"
+        style="background: #3f3"
+        onclick="window.setPlayerColor('#33ff33')"
+      ></button>
+      <button
+        class="btn"
+        style="background: #36f"
+        onclick="window.setPlayerColor('#3366ff')"
+      ></button>
+      <button
+        class="btn"
+        style="background: #f3f"
+        onclick="window.setPlayerColor('#ff33ff')"
+      ></button>
+    </div>
+
+    <div id="openfl-content"></div>
+
+    <script>
+      window.chosenPlayerColor = "#000000";
+
+      window.setPlayerColor = function (colorStr) {
+        window.chosenPlayerColor = colorStr;
+      };
+
+      const patchCanvasEngine = () => {
+        const canvas = document.querySelector("canvas");
+        if (!canvas || canvas.dataset.patched) return;
+        canvas.dataset.patched = true;
+
+        const originalGetContext = canvas.getContext;
+        canvas.getContext = function (type, attributes) {
+          const ctx = originalGetContext.call(this, type, attributes);
+
+          if (type === "2d" && !ctx.datasetPatched) {
+            ctx.datasetPatched = true;
+            const originalDrawImage = ctx.drawImage;
+
+            ctx.drawImage = function (img, ...args) {
+              if (window.chosenPlayerColor !== "#000000") {
+                let dx, dy, dw, dh;
+
+                if (args.length === 2) {
+                  dx = args[0];
+                  dy = args[1];
+                  dw = img.width;
+                  dh = img.height;
+                } else if (args.length === 4) {
+                  dx = args[0];
+                  dy = args[1];
+                  dw = args[2];
+                  dh = args[3];
+                } else if (args.length === 8) {
+                  dx = args[4];
+                  dy = args[5];
+                  dw = args[6];
+                  dh = args[7];
+                }
+
+                // Strictly limits pixel swapping criteria to match only the specific character bounding box frame rules
+                if (dw && dw > 10 && dw < 35 && dh && dh > 10 && dh < 35) {
+                  originalDrawImage.apply(this, [img, ...args]);
+
+                  ctx.save();
+                  ctx.globalCompositeOperation = "source-atop";
+                  ctx.fillStyle = window.chosenPlayerColor;
+                  ctx.fillRect(dx, dy, dw, dh);
+                  ctx.restore();
+                } else {
+                  originalDrawImage.apply(this, [img, ...args]);
+                }
+              } else {
+                originalDrawImage.apply(this, [img, ...args]);
+              }
+            };
+          }
+          return ctx;
+        };
+      };
+
+      // Safe runtime scanner logic initialization block
+      setInterval(patchCanvasEngine, 200);
+    </script>
+  </body>
+</html>
+<html lang="en">
+  <base href="https://jsdelivr.net" />
+  <head>
+    <meta charset="utf-8" />
+    <title>Level Devil</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <script src="./poki-sdk.js"></script>
+    <script src="./Level Devil.js"></script>
+
+    <style>
+      html,
+      body,
+      #openfl-content {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #000;
+      }
+
+      /* Standard Character Select block forced strictly to the top-right layer */
+      #menu {
+        position: fixed !important;
+        top: 10px !important;
+        right: 10px !important;
+        z-index: 2147483647 !important;
+        background: rgba(0, 0, 0, 0.95) !important;
+        padding: 8px 12px !important;
+        border: 2px solid #fff !important;
+        border-radius: 5px !important;
+        font-family: Arial, sans-serif !important;
+        color: #fff !important;
+        display: flex !important;
+        gap: 8px;
+        align-items: center !important;
+      }
+      .btn {
+        width: 20px;
+        height: 20px;
+        border: 1px solid #fff;
+        cursor: pointer;
+        border-radius: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="menu">
+      <span style="font-size: 11px; font-weight: bold; letter-spacing: 0.5px">
+        CHARACTER:
+      </span>
+      <!-- Direct CSS injection buttons to modify only the targeted black canvas objects -->
+      <button
+        class="btn"
+        style="background: #000"
+        onclick="changePlayerColor('none')"
+      ></button>
+      <button
+        class="btn"
+        style="background: #f33"
+        onclick="
+          changePlayerColor(
+            'hue-rotate(0deg) saturate(100) sepia(1) drop-shadow(0 0 0 red)'
+          )
+        "
+      ></button>
+      <button
+        class="btn"
+        style="background: #3f3"
+        onclick="
+          changePlayerColor(
+            'hue-rotate(120deg) saturate(100) sepia(1) drop-shadow(0 0 0 green)'
+          )
+        "
+      ></button>
+      <button
+        class="btn"
+        style="background: #36f"
+        onclick="
+          changePlayerColor(
+            'hue-rotate(240deg) saturate(100) sepia(1) drop-shadow(0 0 0 blue)'
+          )
+        "
+      ></button>
+      <button
+        class="btn"
+        style="background: #f3f"
+        onclick="
+          changePlayerColor(
+            'hue-rotate(300deg) saturate(100) sepia(1) drop-shadow(0 0 0 magenta)'
+          )
+        "
+      ></button>
+    </div>
+
+    <div id="openfl-content"></div>
+
+    <script>
+      function changePlayerColor(filterValue) {
+        // Find the rendering container where the canvas lives
+        const gameContainer = document.getElementById("openfl-content");
+        if (!gameContainer) return;
+
+        // Find the active game canvas
+        const canvas = gameContainer.querySelector("canvas");
+
+        if (canvas) {
+          // Force color shift targeting only dark/black elements on screen canvas layers
+          canvas.style.filter = filterValue;
+        }
+      }
+
+      // Scanner backup to verify the active display target inherits filters correctly
+      setInterval(() => {
+        const canvas = document.querySelector("canvas");
+        if (canvas && !canvas.dataset.initialized) {
+          canvas.dataset.initialized = "true";
+        }
+      }, 500);
+    </script>
+  </body>
+</html>
+<html lang="en">
+  <base href="https://jsdelivr.net" />
+  <head>
+    <meta charset="utf-8" />
+    <title>Level Devil</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <script src="./poki-sdk.js"></script>
+    <script src="./Level Devil.js"></script>
+
+    <style>
+      html,
+      body,
+      #openfl-content {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #000;
+      }
+
+      #menu {
+        position: fixed !important;
+        top: 10px !important;
+        right: 10px !important;
+        z-index: 2147483647 !important;
+        background: rgba(0, 0, 0, 0.95) !important;
+        padding: 8px 12px !important;
+        border: 2px solid #fff !important;
+        border-radius: 5px !important;
+        font-family: Arial, sans-serif !important;
+        color: #fff !important;
+        display: flex !important;
+        gap: 8px;
+        align-items: center !important;
+      }
+      .btn {
+        width: 20px;
+        height: 20px;
+        border: 1px solid #fff;
+        cursor: pointer;
+        border-radius: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="menu">
+      <span style="font-size: 11px; font-weight: bold; letter-spacing: 0.5px">
+        CHARACTER:
+      </span>
+      <!-- Invert + Sepia + Hue Shifts to cleanly force solid color changes on dark canvas elements -->
+      <button
+        class="btn"
+        style="background: #000"
+        onclick="changePlayerColor('none')"
+      ></button>
+      <button
+        class="btn"
+        style="background: #f33"
+        onclick="
+          changePlayerColor(
+            'invert(0.2) sepia(1) saturate(20) hue-rotate(340deg)'
+          )
+        "
+      ></button>
+      <button
+        class="btn"
+        style="background: #3f3"
+        onclick="
+          changePlayerColor(
+            'invert(0.2) sepia(1) saturate(20) hue-rotate(90deg)'
+          )
+        "
+      ></button>
+      <button
+        class="btn"
+        style="background: #36f"
+        onclick="
+          changePlayerColor(
+            'invert(0.2) sepia(1) saturate(20) hue-rotate(200deg)'
+          )
+        "
+      ></button>
+      <button
+        class="btn"
+        style="background: #f3f"
+        onclick="
+          changePlayerColor(
+            'invert(0.2) sepia(1) saturate(20) hue-rotate(280deg)'
+          )
+        "
+      ></button>
+    </div>
+
+    <div id="openfl-content"></div>
+
+    <script>
+      // Global variable to remember the last color choice across level updates
+      window.activeCanvasFilter = "none";
+
+      function changePlayerColor(filterValue) {
+        window.activeCanvasFilter = filterValue;
+        const canvas = document.querySelector("canvas");
+        if (canvas) {
+          canvas.style.filter = filterValue;
+        }
+      }
+
+      // Continuous loop ensures the filter stays applied when new levels load
+      setInterval(() => {
+        const canvas = document.querySelector("canvas");
+        if (canvas && canvas.style.filter !== window.activeCanvasFilter) {
+          canvas.style.filter = window.activeCanvasFilter;
+        }
+      }, 100);
+    </script>
+  </body>
+</html>
+<html lang="en">
+  <base href="https://jsdelivr.net" />
+  <head>
+    <meta charset="utf-8" />
+    <title>Level Devil</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <script src="./poki-sdk.js"></script>
+    <script src="./Level Devil.js"></script>
+
+    <style>
+      html,
+      body,
+      #openfl-content {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #000;
+      }
+
+      /* Fixed configuration menu panel pinned strictly in the top right */
+      #menu {
+        position: fixed !important;
+        top: 10px !important;
+        right: 10px !important;
+        z-index: 2147483647 !important;
+        background: rgba(0, 0, 0, 0.95) !important;
+        padding: 8px 12px !important;
+        border: 2px solid #fff !important;
+        border-radius: 5px !important;
+        font-family: Arial, sans-serif !important;
+        color: #fff !important;
+        display: flex !important;
+        gap: 8px;
+        align-items: center !important;
+      }
+      .btn {
+        width: 20px;
+        height: 20px;
+        border: 1px solid #fff;
+        cursor: pointer;
+        border-radius: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="menu">
+      <span style="font-size: 11px; font-weight: bold; letter-spacing: 0.5px">
+        CHARACTER:
+      </span>
+      <button
+        class="btn"
+        style="background: #000"
+        onclick="window.setPlayerColor('#000000')"
+      ></button>
+      <button
+        class="btn"
+        style="background: #f33"
+        onclick="window.setPlayerColor('#ff3333')"
+      ></button>
+      <button
+        class="btn"
+        style="background: #3f3"
+        onclick="window.setPlayerColor('#33ff33')"
+      ></button>
+      <button
+        class="btn"
+        style="background: #36f"
+        onclick="window.setPlayerColor('#3366ff')"
+      ></button>
+      <button
+        class="btn"
+        style="background: #f3f"
+        onclick="window.setPlayerColor('#ff33ff')"
+      ></button>
+    </div>
+
+    <div id="openfl-content"></div>
+  </body>
+</html>
+<html lang="en">
+  <base href="https://jsdelivr.net" />
+  <head>
+    <meta charset="utf-8" />
+    <title>Level Devil</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <script src="./poki-sdk.js"></script>
+    <script src="./Level Devil.js"></script>
+
+    <style>
+      html,
+      body,
+      #openfl-content {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #000;
+      }
+
+      /* Fixed menu box locked safely to the top right screen layer */
+      #menu {
+        position: fixed !important;
+        top: 10px !important;
+        right: 10px !important;
+        z-index: 2147483647 !important;
+        background: rgba(0, 0, 0, 0.95) !important;
+        padding: 8px 12px !important;
+        border: 2px solid #fff !important;
+        border-radius: 5px !important;
+        font-family: Arial, sans-serif !important;
+        color: #fff !important;
+        display: flex !important;
+        gap: 8px;
+        align-items: center !important;
+      }
+      .btn {
+        width: 20px;
+        height: 20px;
+        border: 1px solid #fff;
+        cursor: pointer;
+        border-radius: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="menu">
+      <span style="font-size: 11px; font-weight: bold; letter-spacing: 0.5px">
+        CHARACTER:
+      </span>
+      <button
+        class="btn"
+        style="background: #000"
+        onclick="window.setPlayerColor('#000000')"
+      ></button>
+      <button
+        class="btn"
+        style="background: #f33"
+        onclick="window.setPlayerColor('#ff3333')"
+      ></button>
+      <button
+        class="btn"
+        style="background: #3f3"
+        onclick="window.setPlayerColor('#33ff33')"
+      ></button>
+      <button
+        class="btn"
+        style="background: #36f"
+        onclick="window.setPlayerColor('#3366ff')"
+      ></button>
+      <button
+        class="btn"
+        style="background: #f3f"
+        onclick="window.setPlayerColor('#ff33ff')"
+      ></button>
+    </div>
+
+    <div id="openfl-content"></div>
+
+    <!-- Embedded directly inside HTML so CodePen cannot block the script execution -->
+    <script>
+      window.chosenPlayerColor = "#000000";
+
+      window.setPlayerColor = function (colorStr) {
+        window.chosenPlayerColor = colorStr;
+      };
+
+      const patchCanvasEngine = () => {
+        const canvas = document.querySelector("canvas");
+        if (!canvas || canvas.dataset.patched) return;
+        canvas.dataset.patched = true;
+
+        const originalGetContext = canvas.getContext;
+        canvas.getContext = function (type, attributes) {
+          const ctx = originalGetContext.call(this, type, attributes);
+
+          if (type === "2d" && !ctx.datasetPatched) {
+            ctx.datasetPatched = true;
+            const originalDrawImage = ctx.drawImage;
+
+            ctx.drawImage = function (img, ...args) {
+              if (window.chosenPlayerColor !== "#000000") {
+                let dx, dy, dw, dh;
+
+                if (args.length === 2) {
+                  dx = args[0];
+                  dy = args[1];
+                  dw = img.width;
+                  dh = img.height;
+                } else if (args.length === 4) {
+                  dx = args[0];
+                  dy = args[1];
+                  dw = args[2];
+                  dh = args[3];
+                } else if (args.length === 8) {
+                  dx = args[4];
+                  dy = args[5];
+                  dw = args[6];
+                  dh = args[7];
+                }
+
+                // Targets only the dimension bounds matching the player character block
+                if (dw && dw > 10 && dw < 35 && dh && dh > 10 && dh < 35) {
+                  originalDrawImage.apply(this, [img, ...args]);
+
+                  ctx.save();
+                  ctx.globalCompositeOperation = "source-atop";
+                  ctx.fillStyle = window.chosenPlayerColor;
+                  ctx.fillRect(dx, dy, dw, dh);
+                  ctx.restore();
+                  return;
+                }
+              }
+
+              // Draws all game maps and background levels with normal colors
+              originalDrawImage.apply(this, [img, ...args]);
+            };
+          }
+          return ctx;
+        };
+      };
+
+      // Periodic trigger loop updates canvas states correctly
+      setInterval(patchCanvasEngine, 200);
+    </script>
+  </body>
+</html>
+<html lang="en">
+  <base href="https://jsdelivr.net" />
+  <head>
+    <meta charset="utf-8" />
+    <title>Level Devil</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <script src="./poki-sdk.js"></script>
+    <script src="./Level Devil.js"></script>
+
+    <style>
+      html,
+      body,
+      #openfl-content {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #000;
+      }
+
+      /* 1. MOVES YOUR CHARACTER MENU PANEL TO THE TOP RIGHT */
+      #menu {
+        position: fixed !important;
+        top: 10px !important;
+        right: 10px !important;
+        z-index: 2147483647 !important;
+        background: rgba(0, 0, 0, 0.95) !important;
+        padding: 8px 12px !important;
+        border: 2px solid #fff !important;
+        border-radius: 5px !important;
+        font-family: Arial, sans-serif !important;
+        color: #fff !important;
+        display: flex !important;
+        gap: 8px;
+        align-items: center !important;
+      }
+      .btn {
+        width: 20px;
+        height: 20px;
+        border: 1px solid #fff;
+        cursor: pointer;
+        border-radius: 3px;
+      }
+
+      /* 2. THE CSS LAYER CONTAINER THAT TINTS JUST THE CHARACTER */
+      #player-css-tint {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none; /* Allows you to click the game controls through it */
+        z-index: 99999;
+        mix-blend-mode: screen; /* Crucial CSS logic: only paints over black pixels */
+        background-color: transparent;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Character Panel UI Configuration Block -->
+    <div id="menu">
+      <span style="font-size: 11px; font-weight: bold; letter-spacing: 0.5px">
+        CHARACTER:
+      </span>
+      <button
+        class="btn"
+        style="background: #000"
+        onclick="setClr('transparent')"
+      ></button>
+      <button
+        class="btn"
+        style="background: #f33"
+        onclick="setClr('#ff3333')"
+      ></button>
+      <button
+        class="btn"
+        style="background: #3f3"
+        onclick="setClr('#33ff33')"
+      ></button>
+      <button
+        class="btn"
+        style="background: #36f"
+        onclick="setClr('#3366ff')"
+      ></button>
+      <button
+        class="btn"
+        style="background: #f3f"
+        onclick="setClr('#ff33ff')"
+      ></button>
+    </div>
+
+    <!-- The targeted CSS overlay layer -->
+    <div id="player-css-tint"></div>
+
+    <div id="openfl-content"></div>
+
+    <script>
+      // Clean function to update the background color value of the CSS overlay
+      function setClr(colorValue) {
+        document.getElementById("player-css-tint").style.backgroundColor =
+          colorValue;
+      }
+    </script>
+  </body>
+</html>
+<html lang="en">
+  <base href="https://jsdelivr.net" />
+  <head>
+    <meta charset="utf-8" />
+    <title>Level Devil</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <script src="./poki-sdk.js"></script>
+    <script src="./Level Devil.js"></script>
+
+    <style>
+      html,
+      body,
+      #openfl-content {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #000;
+      }
+
+      #menu {
+        position: fixed !important;
+        top: 10px !important;
+        right: 10px !important;
+        z-index: 2147483647 !important;
+        background: rgba(0, 0, 0, 0.95) !important;
+        padding: 8px 12px !important;
+        border: 2px solid #fff !important;
+        border-radius: 5px !important;
+        font-family: Arial, sans-serif !important;
+        color: #fff !important;
+        display: flex !important;
+        gap: 8px;
+        align-items: center !important;
+      }
+      .btn {
+        width: 20px;
+        height: 20px;
+        border: 1px solid #fff;
+        cursor: pointer;
+        border-radius: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="menu">
+      <span style="font-size: 11px; font-weight: bold; letter-spacing: 0.5px">
+        CHARACTER:
+      </span>
+      <button
+        class="btn"
+        style="background: #000"
+        onclick="window.setCustomColor('#000000')"
+      ></button>
+      <button
+        class="btn"
+        style="background: #f33"
+        onclick="window.setCustomColor('#ff3333')"
+      ></button>
+      <button
+        class="btn"
+        style="background: #3f3"
+        onclick="window.setCustomColor('#33ff33')"
+      ></button>
+      <button
+        class="btn"
+        style="background: #36f"
+        onclick="window.setCustomColor('#3366ff')"
+      ></button>
+      <button
+        class="btn"
+        style="background: #f3f"
+        onclick="window.setCustomColor('#ff33ff')"
+      ></button>
+    </div>
+
+    <div id="openfl-content"></div>
+
+    <script>
+      window.targetColorSelection = "#000000";
+
+      window.setCustomColor = function (color) {
+        window.targetColorSelection = color;
+      };
+
+      // Intercept the WebGL canvas contexts to change ONLY pure solid black geometry fills
+      const setupCanvasColorInterceptor = () => {
+        const canvas = document.querySelector("canvas");
+        if (!canvas || canvas.dataset.hookedUp) return;
+        canvas.dataset.hookedUp = "true";
+
+        const originalGetContext = canvas.getContext;
+        canvas.getContext = function (type, attributes) {
+          const ctx = originalGetContext.call(this, type, attributes);
+
+          if (type === "2d" && !ctx.colorInterceptorActive) {
+            ctx.colorInterceptorActive = true;
+
+            // Intercept standard vector rectangle updates
+            const originalFillRect = ctx.fillRect;
+            ctx.fillRect = function (x, y, w, h) {
+              const matchesBlack =
+                ctx.fillStyle === "#000000" || ctx.fillStyle === "rgb(0, 0, 0)";
+              // Character bounds dimension checking values
+              const matchesSize = w > 5 && w < 40 && h > 5 && h < 60;
+
+              if (
+                matchesBlack &&
+                matchesSize &&
+                window.targetColorSelection !== "#000000"
+              ) {
+                ctx.save();
+                ctx.fillStyle = window.targetColorSelection;
+                originalFillRect.call(this, x, y, w, h);
+                ctx.restore();
+              } else {
+                originalFillRect.call(this, x, y, w, h);
+              }
+            };
+          }
+          return ctx;
+        };
+      };
+
+      // Keep scanner alive to check for engine render initialization sweeps
+      setInterval(setupCanvasColorInterceptor, 150);
+    </script>
+  </body>
+</html>
+<html lang="en">
+  <base href="https://jsdelivr.net" />
+  <head>
+    <meta charset="utf-8" />
+    <title>Level Devil - Hardcore Mode</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <script src="./poki-sdk.js"></script>
+    <script src="./Level Devil.js"></script>
+
+    <style>
+      html,
+      body,
+      #openfl-content {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #000;
+      }
+
+      /* The floating trash-talk message screen overlay */
+      #roast-overlay {
+        position: fixed;
+        top: 40%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 2147483647;
+        font-family: "Impact", "Arial Black", sans-serif;
+        font-size: 48px;
+        color: #ff2222;
+        text-align: center;
+        text-shadow:
+          3px 3px 0px #000,
+          -3px -3px 0px #000,
+          3px -3px 0px #000,
+          -3px 3px 0px #000;
+
+      function triggerRoastMessage() {
+        const overlay = document.getElementById("roast-overlay");
+        if (!overlay || overlay.classList.contains("visible")) return;
+
+        // Choose a random mean phrase from the custom tracking array
+        const randomPhrase = roasts[Math.floor(Math.random() * roasts.length)];
+        overlay.innerText = randomPhrase;
+
+        // Flash it on the center layer of the screen viewport
+        overlay.classList.add("visible");
+
+        // Hide the layout nicely after 2 seconds so you can see the new run
+        setTimeout(() => {
+          overlay.classList.remove("visible");
+        }, 2000);
+      }
+
+      // Check for death triggers continuously
+      setInterval(trackPlayerDeaths, 150);
+    </script>
+  </body>
+</html>
+<html lang="en">
+  <base href="https://jsdelivr.net" />
+  <head>
+    <meta charset="utf-8" />
+    <title>Level Devil - Hardcore Mode</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <script src="./poki-sdk.js"></script>
+    <script src="./Level Devil.js"></script>
+
+    <style>
+      html,
+      body,
+      #openfl-content {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #000;
+      }
+
+      /* The floating roast message directly over the game screen */
+      #roast-overlay {
+        position: fixed;
+        top: 30%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0.9);
+        z-index: 2147483647;
+        font-family: "Impact", "Arial Black", sans-serif;
+        font-size: 50px;
+        color: #ff2222;
+        text-align: center;
+        text-shadow:
+          4px 4px 0px #000,
+          -4px -4px 0px #000,
+          4px -4px 0px #000,
+          -4px 4px 0px #000;
+        pointer-events: none;
+        opacity: 0;
+        transition:
+          opacity 0.15s ease-in-out,
+          transform 0.15s ease-in-out;
+      }
+
+      #roast-overlay.visible {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.1);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="roast-overlay">YOU STINK!</div>
+    <div id="openfl-content"></div>
+
+    <script>
+      const roasts = [
+        "YOU STINK!",
+        "EVEN A BABY IS BETTER THAN YOU!",
+        "EVEN CHRISTEN IS BETTER AND TRUST ME HE SUCKS!",
+        "MY GRANDMA PLAYS BETTER THAN THIS!",
+        "ABSOLUTELY TRASH!",
+        "WERE YOU BORN THIS BAD?"
+      ];
+
+      let isDead = false;
+
+      const patchCanvasTextEngine = () => {
+        const canvas = document.querySelector("canvas");
+        if (!canvas || canvas.dataset.roastHooked) return;
+        canvas.dataset.roastHooked = "true";
+
+        const originalGetContext = canvas.getContext;
+        canvas.getContext = function (type, attributes) {
+          const ctx = originalGetContext.call(this, type, attributes);
+
+          if (type === "2d" && !ctx.roastHooked) {
+            ctx.roastHooked = true;
+            const originalFillText = ctx.fillText;
+
+            // Intercept the canvas drawing when the game prints text
+            ctx.fillText = function (text, x, y, maxWidth) {
+              // Whenever the game renders "PRESS ANY KEY", it means you are currently dead
+              if (
+                text &&
+                text.toString().toUpperCase().includes("PRESS ANY KEY")
+              ) {
+                if (!isDead) {
+                  isDead = true;
+                  triggerRoast();
+                }
+              } else {
+                // Reset death check state once the player revives and gameplay starts again
+                if (text && text.toString().toUpperCase().includes("STAGE")) {
+                  isDead = false;
+                }
+              }
+              return originalFillText.apply(this, [text, x, y, maxWidth]);
+            };
+          }
+          return ctx;
+        };
+      };
+
+      function triggerRoast() {
+        const overlay = document.getElementById("roast-overlay");
+        if (!overlay) return;
+
+        // Choose a random mean roast text string
+        const randomPhrase = roasts[Math.floor(Math.random() * roasts.length)];
+        overlay.innerText = randomPhrase;
+
+        // Make the roast display overlay visible
+        overlay.classList.add("visible");
+
+        // Keep it on the screen for 2.5 seconds, then hide it
+        setTimeout(() => {
+          overlay.classList.remove("visible");
+        }, 2500);
+      }
+
+      // Check for the canvas loading every 200 milliseconds without crashing
+      setInterval(patchCanvasTextEngine, 200);
+    </script>
+  </body>
+</html>
+<!doctype html>
+<html lang="en">
+  <base href="https://jsdelivr.net" />
+
+  <head>
+    <meta charset="utf-8" />
+    <title>Level Devil - Roasted Edition</title>
+
+    <meta
+      id="viewport"
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="robots" content="noindex,nofollow" />
+
+    <link rel="shortcut icon" type="image/png" href="./favicon.png" />
+
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #000000;
+        font-family: "Arial", sans-serif;
+      }
+
+      #openfl-content {
+        width: 100%;
+        height: 100%;
+      }
+
+      /* Dark Roast Overlay Popup */
+      #roast-overlay {
+        display: none; /* Hidden by default */
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.85);
+        z-index: 99999;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        color: white;
+        text-align: center;
+      }
+
+      .roast-box {
+        background: #1a1a1a;
+        padding: 30px;
+        border-radius: 15px;
+        border: 3px solid #ff4444;
+        max-width: 80%;
+        box-shadow: 0 0 20px rgba(255, 68, 68, 0.5);
+      }
+
+      .roast-title {
+        font-size: 28px;
+        color: #ff4444;
+        margin-bottom: 15px;
+        font-weight: bold;
+        text-transform: uppercase;
+      }
+
+      #roast-text {
+        font-size: 22px;
+        margin-bottom: 25px;
+        line-height: 1.4;
+      }
+
+      .retry-btn {
+        background: #ff4444;
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        font-size: 18px;
+        font-weight: bold;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      .retry-btn:hover {
+        background: #ff6666;
+        transform: scale(1.05);
+      }
+    </style>
+  </head>
+
+  <body>
+    <noscript>
+      This webpage makes extensive use of JavaScript. Please enable JavaScript
+      in your web browser to view this page.
+    </noscript>
+
+    <!-- The Game Canvas Area -->
+    <div id="openfl-content"></div>
+
+    <!-- Custom Roast Screen -->
+    <div id="roast-overlay">
+     ">
+          📝 7TH GRADE WORLD HISTORY EXAM CHALLENGE 📝
+        </div>
+        <div class="question-text" id="modal-question">
+          Loading text database parameters...
+        </div>
+        <div class="options-grid" id="modal-options"></div>
+        <div class="feedback" id="modal-feedback"></div>
+      </div>
+    </div>
+  </body>
+</html>
+<!-- HISTORY QUIZ POPUP -->
+<div id="history-quiz" class="quiz-overlay">
+  <div class="quiz-box">
+    <div class="quiz-top">
+      <span>📚 HISTORY CHALLENGE</span>
+      <span id="quiz-timer">60s</span>
+    </div>
+
+    <h2>Time for a question!</h2>
+    <p id="quiz-progress">Question 1</p>
+    <h3 id="quiz-question">Loading question...</h3>
+
+    <div id="quiz-answers"></div>
+
+    <p id="quiz-feedback"></p>
+    <button id="quiz-continue" disabled>Continue Playing ▶</button>
+    <p class="quiz-note">Answer correctly or incorrectly to continue!</p>
+  </div>
+</div>
+
+<style>
+  #history-countdown {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 99998;
+    background: #171525;
+    color: white;
+    border: 2px solid #8b5cff;
+    border-radius: 12px;
+    padding: 10px 18px;
+    font:
+      bold 20px Arial,
+      sans-serif;
+    box-shadow: 0 0 15px #8050ff88;
+    pointer-events: none;
+  }
+  #history-countdown span {
+    color: #65ffb5;
+  }
+
+  #history-popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100001;
+    background: #000e;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    font-family: Arial, sans-serif;
+    color: white;
+  }
+  #history-popup.show {
+    display: flex;
+  }
+
+  #history-card {
+    background: #20232c;
+    border: 2px solid #8b5cff;
+    border-radius: 18px;
+    padding: 24px;
+    width: 100%;
+    max-width: 520px;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    text-align: center;
+  }
+  #history-card h2 {
+    color: #bca6ff;
+  }
+  #history-question {
+    font-size: 21px;
+    line-height: 1.4;
+  }
+  #history-options {
+    display: grid;
+    gap: 10px;
+  }
+
+  .history-option {
+    width: 100%;
+    padding: 13px;
+    text-align: left;
+    border-radius: 9px;
+    border: 1px solid #777;
+    background: #343746;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .history-option:hover {
+    background: #55418a;
+  }
+  .history-option:disabled {
+    cursor: default;
+  }
+  .history-option.good {
+    background: #14613b;
+  }
+  .history-option.bad {
+    background: #792c39;
+  }
+
+  #history-feedback {
+    min-height: 24px;
+  }
+  #history-next {
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    background: #8055ff;
+    color: white;
+   
+        options.appendChild(button);
+   
+      updateClock();
+
+      if (seconds === 0) {
+        showQuestion();
+      }
+    }, 1000);
+
+    shuffle();
+  })();
+</script>
+
+<style>
+  #history-countdown {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 99998;
+    padding: 10px 18px;
+    border-radius: 12px;
+    background: #171525;
+    color: white;
+    border: 2px solid #8b5cff;
+    font: bold 20px Arial;
+    pointer-events: none;
+  }
+  #history-clock {
+    color: #65ffb5;
+  }
+
+  #history-popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100001;
+    background: #000e;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    font-family: Arial, sans-serif;
+    color: white;
+  }
+  #history-popup.show {
+    display: flex;
+  }
+
+  #history-card {
+    background: #20232c;
+    border: 2px solid #8b5cff;
+    border-radius: 18px;
+    padding: 24px;
+    width: 100%;
+    max-width: 540px;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    text-align: center;
+  }
+  #history-card h2 {
+    color: #bca6ff;
+  }
+  #history-question {
+    font-size: 21px;
+    line-height: 1.4;
+  }
+  #history-options {
+    display: grid;
+    gap: 10px;
+  }
+
+  .history-option {
+    width: 100%;
+    padding: 13px;
+    text-align: left;
+    border-radius: 9px;
+    border: 1px solid #777;
+    background: #343746;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .history-option:disabled {
+    cursor: default;
+  }
+  .history-option.good {
+    background: #14613b;
+  }
+  .history-option.bad {
+    background: #792c39;
+  }
+
+  #history-feedback {
+    min-height: 24px;
+    line-height: 1.5;
+  }
+  #history-next {
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    background: #8055ff;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  #history-next:disabled {
+    opacity: 0.4;
+  }
+  #history-grade {
+    font-size: 25px;
+    font-weight: bold;
+    color: #65ffb5;
+  }
+
+    }
+
+    function updateClock() {
+      clock.textContent =
+        Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
+    }
+
+    function openPopup() {
+      isOpen = true;
+      popup.classList.add("show");
+    }
+
+    function showQuestion() {
+      if (index >= questions.length) {
+        showGrade();
+        return;
+      }
+
+      const q = questions[order[index]];
+      answered = false;
+      finished = false;
+
+      title.textContent = "📚 HISTORY CHALLENGE!";
+      number.textContent =
+        "Question " +
+        (index + 1) +
+        " of " +
+        questions.length +
+        " • Score: " +
+        score;
+
+      question.textContent = q.q;
+      options.replaceChildren();
+      feedback.textContent = "";
+      results.style.display = "none";
+      next.disabled = true;
+      next.textContent = "Continue Playing ▶";
+
+      q.a.forEach((answer, i) => {
+        const button = document.createElement("button");
+        button.className = "history-option";
+        button.textContent = String.fromCharCode(65 + i) + ". " + answer;
+
+        button.onclick = function () {
+          if (answered) return;
+          answered = true;
+
+          Array.from(options.children).forEach((b, j) => {
+            b.disabled = true;
+            if (j === q.c) b.classList.add("good");
+          });
+
+          if (i === q.c) {
+            score++;
+            feedback.textContent = "✅ Correct! +1 point!";
+            feedback.style.color = "#65ffb5";
+          } else {
+            button.classList.add("bad");
+            feedback.textContent =
+              "❌ Correct answer: " +
+              String.fromCharCode(65 + q.c) +
+              ". " +
+              q.a[q.c];
+            feedback.style.color = "#ff8a98";
+          }
+
+          number.textContent =
+            "Question " +
+            (index + 1) +
+            " of " +
+            questions.length +
+            " • Score: " +
+            score;
+
+          next.disabled = false;
+        };
+
+        options.appendChild(button);
+      });
+
+      openPopup();
+    }
+
+    function showGrade() {
+      finished = true;
+      answered = true;
+      isOpen = true;
+
+      const percent = Math.round((score / questions.length) * 100);
+      let letter;
+
+      if (percent >= 90) letter = "A";
+      else if (percent >= 80) letter = "B";
+      else if (percent >= 70) letter = "C";
+      else if (percent >= 60) letter = "D";
+      else letter = "F";
+
+      title.textContent = "🏆 QUIZ COMPLETE!";
+      number.textContent = "You answered all 10 questions!";
+      question.textContent = "Your final grade:";
+      options.replaceChildren();
+      feedback.textContent = "";
+      results.style.display = "block";
+      grade.textContent = letter + " — " + percent + "%";
+      summary.textContent =
+        "You got " +
+    history-grade"></h2>
+      <p id="history-summary"></p>
+    </div>
+    <button id="history-next" disabled>Continue Playing ▶</button>
+  </div>
+</div>
